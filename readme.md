@@ -68,6 +68,8 @@ curl -o models/hand_landmarker.task \
 
 1. Connect the phone to the Orange Pi with a USB cable, with **USB
    debugging** enabled (Settings -> Developer options) and authorized.
+   USB on purpose, not wifi -- wifi adds latency and occasional frame
+   drops that make the arm's movement noticeably jittery.
 2. Open **IP Webcam** on the phone and tap "Start server".
 3. On the Orange Pi:
 
