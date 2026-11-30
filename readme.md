@@ -79,6 +79,12 @@ sudo adb forward tcp:8080 tcp:8080
 This makes the camera stream readable from `http://127.0.0.1:8080/video`
 directly on the Orange Pi, without going through wifi.
 
+Worth checking the stream works on its own before running the full
+pipeline -- a quick `curl -o /dev/null -s -w '%{http_code}\n'
+http://127.0.0.1:8080/video` (or just opening that URL in a browser)
+confirms the phone + adb forward are actually working, so if something
+fails later it's clearly the detection/servo side, not the camera.
+
 ## Running the arm control
 
 The script needs root to write the PWM channels:
