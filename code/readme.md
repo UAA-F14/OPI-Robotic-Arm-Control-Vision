@@ -13,6 +13,8 @@
   regular laptop.
 - `web_preview.py` -- the self-hosted MJPEG page (port 5000) used to
   watch the live video with the skeleton drawn on top, no X11/VNC needed.
+  Binds on `0.0.0.0`, so it's reachable from any device on the same
+  network (or ZeroTier), not just `localhost` on the Orange Pi itself.
 - `requirements.txt` -- Python dependencies.
 - `models/` -- the two MediaPipe `.task` files go here (see the main
   readme for the download links). Not committed to the repo due to size.
