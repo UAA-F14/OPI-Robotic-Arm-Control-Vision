@@ -58,7 +58,7 @@ class _StreamHandler(BaseHTTPRequestHandler):
                         self.wfile.write(b"\r\n")
                     time.sleep(0.05)
             except (BrokenPipeError, ConnectionResetError):
-                pass
+                pass  # normal: el browser cerro la pestana o cambio de red
             return
 
         self.send_response(404)
