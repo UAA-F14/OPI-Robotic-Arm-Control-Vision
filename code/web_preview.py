@@ -66,6 +66,8 @@ class _StreamHandler(BaseHTTPRequestHandler):
 
 
 def start_preview_server():
+    # 0.0.0.0 a proposito: asi se puede ver desde una laptop en la misma
+    # red (o por ZeroTier), no solo localhost en la Orange Pi.
     server = ThreadingHTTPServer(("0.0.0.0", HTTP_PORT), _StreamHandler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
 
