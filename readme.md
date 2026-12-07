@@ -4,6 +4,7 @@ Real-time control of the EX2BrazoPS4 robotic arm (Orange Pi 4 Pro) by
 copying a person's right arm, using a phone as the camera and MediaPipe
 for pose/hand detection. No glove, no sensors, no physical controller --
 the camera watches the arm and the robot copies it.
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/9519b961-aade-4921-9d1a-944e13fb84d8" />
 
 ## How it works
 
