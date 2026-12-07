@@ -29,7 +29,6 @@ SERVO_X_CHANNEL = 2     # hombro (sube/baja)
 SERVO_Y_CHANNEL = 4     # codo
 SERVO_GRIP_CHANNEL = 3  # pinza -- servo de rotacion continua (360), ver nota abajo
 SERVO_DPAD_CHANNEL = 0  # base (recibe la señal de giro de muneca)
-
 # El servo de la pinza es de rotacion continua (360 grados): el pulso
 # controla velocidad y direccion de giro, no una posicion fija como los
 # otros tres. Un valor intermedio casi no lo mueve -- hay que mandarlo
@@ -37,8 +36,6 @@ SERVO_DPAD_CHANNEL = 0  # base (recibe la señal de giro de muneca)
 # propio limite mecanico (es seguro, asi esta pensado este tipo de
 # servo para una pinza).
 GRIP_IS_CONTINUOUS_ROTATION = True
-
-
 def angle_to_duty_ns(angle_deg):
     """0 grados -> pulso de 1ms, 180 grados -> pulso de 2ms (estandar de
     servo de hobby). duty_cycle en sysfs es el tiempo que la señal esta
@@ -46,8 +43,6 @@ def angle_to_duty_ns(angle_deg):
     angle_deg = clamp(angle_deg, ANGLE_MIN, ANGLE_MAX)
     pulse_ns = 1_000_000 + int(angle_deg / 180.0 * 1_000_000)  # 1ms..2ms
     return SERVO_PERIOD_NS - pulse_ns
-
-
 class Servo:
     """Un canal PWM de /sys/class/pwm.
 
